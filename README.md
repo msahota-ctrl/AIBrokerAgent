@@ -32,15 +32,23 @@ cp .env.example .env
 # Either set ANTHROPIC_API_KEY in .env, or run `ant auth login` and leave it unset.
 ```
 
-## Run
+## Run (browser app)
 
 ```bash
 npm start
 ```
 
-This starts an interactive chat in your terminal. Describe a deal (e.g. "Client has a 720 credit score, $150k income, buying a $650k condo in Toronto with 10% down, no other debts") and the assistant will ask for anything else it needs, run the numbers, and recommend a lender fit.
+Then open **http://localhost:3000** in your browser. This is a single-user local app — one conversation lives for as long as the server process runs. Use the "New conversation" button to start over. Set a different port with `PORT=4000 npm start` if 3000 is taken.
 
-Type `exit` or `quit` to end the session.
+Describe a deal (e.g. "Client has a 720 credit score, $150k income, buying a $650k condo in Toronto with 10% down, no other debts") and the assistant will ask for anything else it needs, run the numbers, and recommend a lender fit.
+
+## Run (terminal, alternative)
+
+```bash
+npm run cli
+```
+
+Same assistant, same underwriting engine, as an interactive terminal chat instead of a browser tab. Type `exit` or `quit` to end the session.
 
 ## Project structure
 
@@ -59,7 +67,11 @@ src/
   agent/
     tools.ts          Claude tool definitions + dispatch to the engine
     systemPrompt.ts    Assistant persona and working instructions
-  cli.ts               Interactive terminal chat loop (Claude API + tool use)
+    converse.ts        Shared conversation loop (Claude API + tool use) used by both the app and the CLI
+  server.ts            Express server + static file serving for the browser app (npm start)
+  cli.ts               Interactive terminal chat loop (npm run cli)
+public/
+  index.html, styles.css, app.js   Browser chat UI served by server.ts
 ```
 
 ## Extending

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Broker Underwriting Assistant</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div>
+      <h1>AI Broker Underwriting Assistant</h1>
+      <p class="subtitle">Residential &amp; commercial deal analysis and lender matching &mdash; Ontario / GTA</p>
+    </div>
+    <button id="reset-btn" class="reset-btn" title="Start a new conversation">New conversation</button>
+  </header>
+
+  <main id="chat" class="chat" aria-live="polite">
+    <div class="message assistant">
+      <div class="bubble">
+        Describe a residential or commercial deal and I'll run the underwriting numbers and match it against
+        the lender panel. For example: <em>"720 credit score, $150k income, buying a $650k house in Vaughan
+        with 10% down, no other debts."</em>
+      </div>
+    </div>
+  </main>
+
+  <form id="composer" class="composer">
+    <textarea
+      id="input"
+      placeholder="Describe a deal or answer a follow-up question..."
+      rows="2"
+      autofocus
+    ></textarea>
+    <button id="send-btn" type="submit">Send</button>
+  </form>
+
+  <footer class="app-footer">
+    Underwriting standards and the lender panel are representative reference figures &mdash; verify current
+    rates and guidelines with the actual lender before submitting a deal.
+  </footer>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
